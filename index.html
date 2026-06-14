@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGenius Academy | Best Online Tutoring for Grades 6-12 India</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #fff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #2a5298;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2a5298;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(30,60,114,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2a5298;
+            border: 2px solid #2a5298;
+        }
+
+        .btn-outline:hover {
+            background: #2a5298;
+            color: white;
+        }
+
+        /* Hero Section - No Image */
+        .hero {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .highlight {
+            color: #2a5298;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .hero-stat .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 4px;
+            background: #2a5298;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eef2f7;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .course-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+
+        .course-card h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #2a5298;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Boards Section */
+        .boards-section {
+            background: #f8faff;
+        }
+
+        .boards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .board-card {
+            background: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            color: #1e3c72;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .board-card:hover {
+            background: #2a5298;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Tutors Section - Humanized */
+        .tutors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tutor-card {
+            background: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            padding: 2rem;
+            border: 1px solid #eef2f7;
+        }
+
+        .tutor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .tutor-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .tutor-card h3 {
+            color: #1e3c72;
+            font-size: 1.4rem;
+        }
+
+        .tutor-subject {
+            color: #2a5298;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .tutor-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        .tutor-experience {
+            display: inline-block;
+            background: #e8f0fe;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e3c72;
+        }
+
+        /* Pricing Section - Only 2 Plans (No Family Plan) */
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            border: 1px solid #eef2f7;
+            transition: 0.3s;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #2a5298;
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #fff, #f8faff);
+        }
+
+        .pricing-card h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: #2a5298;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Reviews Section */
+        .reviews-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid #2a5298;
+        }
+
+        .review-stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 1rem;
+        }
+
+        .review-location {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 2rem;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1rem;
+            color: #2a5298;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #2a5298;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .small-text {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .pricing-card.featured {
+                transform: none;
+            }
+            .hero-stats {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🇮🇳</div>
+            <div class="logo-text">
+                <h1>SmartGenius Academy</h1>
+                <p>India's Most Trusted Online Tutoring</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#tutors">Our Teachers</a>
+            <a href="#pricing">Plans</a>
+            <a href="#reviews">Stories</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Hey there! 👋 Let's make <span class="highlight">Maths, Science & Coding</span> feel easy and fun!</h1>
+                <p>We're a bunch of passionate teachers who love helping students like you fall in love with learning. No pressure, no boring classes - just real understanding, at your pace.</p>
+                <a href="#contact" class="btn btn-primary">🎉 Book Your FREE Demo Class →</a>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="number">50,000+</div>
+                        <div class="label">Happy Students</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">2,000+</div>
+                        <div class="label">Amazing Teachers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="number">97%</div>
+                        <div class="label">Parents Recommend Us</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boards Section -->
+    <section class="boards-section">
+        <h2 class="section-title">We Understand Your Syllabus 📚</h2>
+        <div class="boards-container">
+            <div class="board-card">CBSE</div>
+            <div class="board-card">ICSE</div>
+            <div class="board-card">State Boards</div>
+            <div class="board-card">IGCSE</div>
+            <div class="board-card">IB Board</div>
+            <div class="board-card">JEE Foundation</div>
+            <div class="board-card">NEET Foundation</div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #555;">Whatever board you're in, we've got your back! ❤️</p>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">What Would You Like to Learn? 🎯</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">📐</div>
+                <h3>Mathematics</h3>
+                <p>From Algebra to Calculus - we make numbers your best friend!</p>
+                <span class="course-tag">Grades 6-12</span>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🔬</div>
+                <h3>Physics</h3>
+                <p>Why apples fall and rockets fly - explained with real-life examples</p>
+                <span class="course-tag">Grades 8-12</span>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">⚗️</div>
+                <h3>Chemistry</h3>
+                <p>Reactions, equations, and everything in between - made simple</p>
+                <span class="course-tag">Grades 9-12</span>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🧬</div>
+                <h3>Biology</h3>
+                <p>Discover the magic of life - from cells to ecosystems</p>
+                <span class="course-tag">Grades 8-12</span>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">💻</div>
+                <h3>Python Programming</h3>
+                <p>Build games, apps, and websites - start your coding journey!</p>
+                <span class="course-tag">Grades 6-12</span>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🎯</div>
+                <h3>JEE/NEET Foundation</h3>
+                <p>Build a strong base for India's toughest entrance exams</p>
+                <span class="course-tag">Grades 9-12</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutors Section - Humanized -->
+    <section id="tutors" class="boards-section">
+        <h2 class="section-title">Meet Our Wonderful Teachers 💝</h2>
+        <div class="tutors-grid">
+            <div class="tutor-card">
+                <div class="tutor-avatar">👩‍🏫</div>
+                <h3>Dr. Priya Sharma</h3>
+                <div class="tutor-subject">Mathematics & JEE Expert</div>
+                <p>"I believe every student can love maths. It's just about finding the right way to explain it!"</p>
+                <span class="tutor-experience">📚 12+ years • IIT Delhi • 500+ JEE selections</span>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-avatar">👨‍🔬</div>
+                <h3>Rajesh Kumar Sir</h3>
+                <div class="tutor-subject">Physics Specialist</div>
+                <p>"Physics is everywhere - in your phone, in the stars, in a bouncing ball. Let me show you!"</p>
+                <span class="tutor-experience">⚡ Former Allen Faculty • 15+ years</span>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-avatar">👩‍💻</div>
+                <h3>Anjali Verma</h3>
+                <div class="tutor-subject">Computer Science & Coding</div>
+                <p>"Coding is like magic, but better - because YOU can create something from nothing!"</p>
+                <span class="tutor-experience">💻 Microsoft India • 8+ years teaching coding</span>
+            </div>
+            <div class="tutor-card">
+                <div class="tutor-avatar">🧪</div>
+                <h3>Dr. Vikram Singh</h3>
+                <div class="tutor-subject">Chemistry & Biology</div>
+                <p>"Science is not about memorizing. It's about understanding the 'why' behind everything."</p>
+                <span class="tutor-experience">🔬 PhD from BHU • NEET Specialist</span>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #555;">All our teachers are just a call away for any doubt - even at 10 PM! 🌙</p>
+    </section>
+
+    <!-- Pricing Section - Only Starter and Pro (No Family Plan) -->
+    <section id="pricing">
+        <h2 class="section-title">Simple, Honest Pricing 💰</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #555;">No hidden charges. No binding contracts. Cancel anytime.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter 📖</h3>
+                <div class="price">₹999<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>8 live sessions per month</li>
+                    <li>Choose any 1 subject</li>
+                    <li>Homework help & doubt clearing</li>
+                    <li>Practice worksheets</li>
+                    <li>WhatsApp support for quick doubts</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Start Free Demo →</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Pro 🔥 Most Loved</h3>
+                <div class="price">₹2,499<span>/month</span></div>
+                <ul class="pricing-features">
+                    <li>20 live sessions per month</li>
+                    <li>All subjects (Maths, Science, Coding)</li>
+                    <li>1-on-1 personal attention</li>
+                    <li>Weekly progress reports for parents</li>
+                    <li>JEE/NEET foundation coaching</li>
+                    <li>Parent-teacher meetings every month</li>
+                    <li>📞 Priority phone support</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Free Demo →</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: #2a5298; font-weight: 500;">⭐ Your first demo class is on us - absolutely FREE! No credit card needed. ⭐</p>
+    </section>
+
+    <!-- Reviews Section - Real Human Stories -->
+    <section id="reviews" class="boards-section">
+        <h2 class="section-title">Stories That Warm Our Hearts 💕</h2>
+        <div class="reviews-slider">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"My son used to cry before maths exams. After 3 months with Priya Ma'am, he actually looks forward to solving problems! His score went from 65% to 92%. Thank you from the bottom of my heart."</p>
+                <p class="review-author">— Sunita Mehta, Mom of Aarav (Mumbai)</p>
+                <p class="review-location">📍 CBSE • Grade 10</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"I was terrified of coding. But Anjali Ma'am made it so fun! I built my own website in 2 months and now I want to become a software engineer. Best decision ever!"</p>
+                <p class="review-author">— Rohan, Student (Bengaluru)</p>
+                <p class="review-location">📍 ICSE • Grade 9</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"As a working mom, I was worried about my daughter's JEE preparation. The teachers here are so patient and dedicated. They even called at 9 PM to clear her doubts before exams. Godsend!"</p>
+                <p class="review-author">— Dr. Meera Nair, Parent (Delhi)</p>
+                <p class="review-location">📍 CBSE • Grade 12 • JEE Aspirant</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Let's Chat! ☕</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: #555;">Have questions? Want to book a free demo? Just fill this form and we'll call you within 2 hours. Promise!</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Reach Out to Us 💬</h3>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>SmartGenius Academy, 4th Floor, Tech Park, Bengaluru - 560001</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div>hello@smartgeniusacademy.in</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div>+91 98765 43210 (Call or WhatsApp)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">⏰</div>
+                    <div>We're here 9 AM to 9 PM, 7 days a week!</div>
+                </div>
+                <div style="margin-top: 2rem; background: rgba(255,255,255,0.15); padding: 1rem; border-radius: 15px;">
+                    <p style="font-weight: bold;">🎁 What you get in your FREE demo:</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">✓ 30-min live session with a top teacher<br>✓ Assessment of current level<br>✓ Personalized learning plan<br>✓ Zero pressure to buy anything</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Student's full name" required>
+                    <input type="email" placeholder="Parent's email address" required>
+                    <input type="tel" placeholder="Mobile number (WhatsApp enabled)" required>
+                    <select required>
+                        <option value="">Select Grade</option>
+                        <option>Grade 6</option>
+                        <option>Grade 7</option>
+                        <option>Grade 8</option>
+                        <option>Grade 9</option>
+                        <option>Grade 10</option>
+                        <option>Grade 11 (Science)</option>
+                        <option>Grade 11 (Commerce)</option>
+                        <option>Grade 12 (Science)</option>
+                        <option>Grade 12 (Commerce)</option>
+                    </select>
+                    <select required>
+                        <option value="">Select Board</option>
+                        <option>CBSE</option>
+                        <option>ICSE</option>
+                        <option>State Board</option>
+                        <option>IGCSE</option>
+                        <option>IB Board</option>
+                    </select>
+                    <select required>
+                        <option value="">Which subject needs help?</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Chemistry</option>
+                        <option>Biology</option>
+                        <option>Python Programming</option>
+                        <option>JEE/NEET Foundation</option>
+                    </select>
+                    <textarea rows="3" placeholder="Anything you'd like us to know? (Optional)"></textarea>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">📞 Book My FREE Demo Class →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>SmartGenius Academy</h4>
+                <p style="color:#ccc;">We're on a mission to make quality education accessible and enjoyable for every Indian student. No boring classes, just real learning.</p>
+                <p style="color:#2a5298; margin-top:1rem;">🇮🇳 Made with love in India</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#tutors">Our Teachers</a>
+                <a href="#pricing">Plans</a>
+                <a href="#reviews">Student Stories</a>
+            </div>
+            <div class="footer-column">
+                <h4>Free Resources</h4>
+                <a href="#">📚 Free Study Materials</a>
+                <a href="#">📝 Sample Papers</a>
+                <a href="#">💡 Exam Tips Blog</a>
+                <a href="#">🏆 Scholarship Test</a>
+            </div>
+            <div class="footer-column">
+                <h4>Connect With Us</h4>
+                <a href="#">📘 Facebook</a>
+                <a href="#">📸 Instagram</a>
+                <a href="#">💼 LinkedIn</a>
+                <a href="#">🐦 Twitter</a>
+                <a href="#">📱 YouTube</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 SmartGenius Academy | India's Most Loved Online Tutoring Platform</p>
+            <p class="small-text">Got questions? Call us anytime: +91 98765 43210</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('🎉 Woohoo! 🎉\n\nThank you for trusting SmartGenius Academy! A learning advisor will call you within 2 hours to schedule your FREE demo class.\n\nWe can\'t wait to meet you and help you fall in love with learning! 💝\n\n- Team SmartGenius Academy');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
